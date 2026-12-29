@@ -1,0 +1,16 @@
+.venv/
+.venv-metrics/
+.hf/
+.tmp/
+data_local/
+runs/
+logs/
+metrics/
+models/
+__pycache__/
+*.pyc
+.DS_Store
+data/wmt24pp/*.jsonl
+data/mmlu_prox/
+*.wav
+*.mp3
