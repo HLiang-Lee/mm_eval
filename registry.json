@@ -1,0 +1,39 @@
+{
+  "root": "/root/data-fs/hongliangli/mm_eval",
+  "python": "/root/data-tmp/hongliangli/miniconda3/envs/coh-agent/bin/python",
+  "gpus": [2, 3, 4, 5, 6, 7],
+  "models": [
+    {"id": "edgein-omni-2b", "hub": "EdgeInstant/EdgeIn-Omni-2B", "family": "generic", "modalities": ["text", "image", "audio", "speech_out"]},
+    {"id": "kanana-2-o-1.3b", "hub": "kakaocorp/kanana-2-o-1.3b", "family": "generic", "modalities": ["text", "audio", "speech_out"]},
+    {"id": "amphionlive-1.0-0.6b", "hub": "AmphionLive/AmphionLive-1.0-0.6B", "family": "generic", "modalities": ["audio", "speech_out"]},
+    {"id": "amphionlive-1.0-1.7b", "hub": "AmphionLive/AmphionLive-1.0-1.7B", "family": "generic", "modalities": ["audio", "speech_out"]},
+    {"id": "amphionlive-1.0-4b", "hub": "AmphionLive/AmphionLive-1.0-4B", "family": "generic", "modalities": ["audio", "speech_out"]},
+    {"id": "sophon-realtime-4b-flash", "hub": "adventists-ai/Sophon-Realtime-4B-Flash", "family": "generic", "modalities": ["audio", "speech_out"]},
+    {"id": "haru-4b", "hub": "higurashi-ai/Haru-4B", "family": "generic", "modalities": ["audio", "speech_out"]},
+    {"id": "phi-4-multimodal-instruct", "hub": "microsoft/Phi-4-multimodal-instruct", "family": "generic", "modalities": ["text", "image", "audio"]},
+    {"id": "qwen2.5-omni-3b", "hub": "Qwen/Qwen2.5-Omni-3B", "family": "qwen2.5-omni", "local": "/root/data-fs/hongliangli/omni_bench/models/Qwen2.5-Omni-3B", "modalities": ["text", "image", "audio", "speech_out"]},
+    {"id": "qwen2.5-omni-7b", "hub": "Qwen/Qwen2.5-Omni-7B", "family": "qwen2.5-omni", "local": "/root/data-fs/hongliangli/omni_bench/models/Qwen2.5-Omni-7B", "modalities": ["text", "image", "audio", "speech_out"]},
+    {"id": "minicpm-o-4.5", "hub": "openbmb/MiniCPM-o-4_5", "family": "generic", "local": "/root/data-fs/hongliangli/omni_bench/models/MiniCPM-o-4_5", "modalities": ["text", "image", "audio"]},
+    {"id": "lfm3-omni-2b", "hub": "LiquidAI/LFM3-Omni-2B", "family": "generic", "modalities": ["text", "image", "audio", "speech_out"]},
+    {"id": "d1-omni-2b", "hub": "LiquidAI/d1-Omni-2B", "family": "generic", "modalities": ["text", "image", "audio"]},
+    {"id": "chroma-4b", "hub": "FlashLabs/Chroma-4B", "family": "generic", "modalities": ["text", "audio", "speech_out"]},
+    {"id": "fish-agent-v0.1-3b", "hub": "fishaudio/Fish-Agent-v0.1-3B", "family": "generic", "modalities": ["audio", "speech_out"]},
+    {"id": "lfm3-audio-2b", "hub": "LiquidAI/LFM3-Audio-2B", "family": "generic", "modalities": ["text", "audio", "speech_out"]},
+    {"id": "csm-1b", "hub": "sesame/csm-1b", "family": "generic", "modalities": ["speech_out"]},
+    {"id": "lfm2.5-audio-1.5b", "hub": "LiquidAI/LFM2.5-Audio-1.5B", "family": "generic", "modalities": ["text", "audio", "speech_out"]}
+  ],
+  "tasks": [
+    {"id": "mmlu_prox", "kind": "decision", "io": "text-text", "metric": "accuracy", "needs": ["text"], "configs": ["en", "zh", "es", "fr", "de", "ja", "ar", "ru", "pt", "it", "vi", "hi", "th", "id", "bn", "ur"]},
+    {"id": "wmt24pp", "kind": "translation", "io": "text-text", "metric": "sacrebleu,chrf,comet,metricx24", "needs": ["text"], "configs": ["en-zh_CN", "en-de_DE", "en-ja_JP", "en-fr_FR"]},
+    {"id": "fleurs_slu", "kind": "decision", "io": "speech-text", "metric": "accuracy", "needs": ["audio"], "dataset": "google/fleurs", "configs": ["full", "dash"]},
+    {"id": "fleurs_asr", "kind": "asr", "io": "speech-text", "metric": "wer,cer", "needs": ["audio"], "dataset": "google/fleurs", "configs": ["dash"]},
+    {"id": "fleurs_s2tt", "kind": "translation", "io": "speech-text", "metric": "sacrebleu,chrf,comet,metricx24", "needs": ["audio"], "dataset": "google/fleurs", "configs": ["en_zh", "dash_xx_en", "dash_en_xx", "dash_xx_zh"]},
+    {"id": "covost2", "kind": "translation", "io": "speech-text", "metric": "chrf", "needs": ["audio"], "dataset": "covost2"},
+    {"id": "exams_v", "kind": "decision", "io": "image-text", "metric": "accuracy", "needs": ["image"], "dataset": "MBZUAI/EXAMS-V"},
+    {"id": "mmtit", "kind": "translation", "io": "image-text", "metric": "sacrebleu,chrf,comet,metricx24", "needs": ["image"], "dataset": "VirtualLUO/MMTIT_Bench"},
+    {"id": "mmau_pro", "kind": "decision", "io": "audio-text", "metric": "accuracy", "needs": ["audio", "text"], "dataset": "mmau-pro"},
+    {"id": "sea_speech", "kind": "translation", "io": "audio-text", "metric": "chrf", "needs": ["audio", "text"], "dataset": "SEA-SpeechBench"},
+    {"id": "ztts2", "kind": "tts", "io": "text-audio", "metric": "wer", "needs": ["speech_out"], "dataset": "hf-audio/ztts2_eval_mini"},
+    {"id": "open_tts", "kind": "tts", "io": "text-audio", "metric": "wer", "needs": ["speech_out"], "dataset": "open-tts-leaderboard"}
+  ]
+}
